@@ -58,6 +58,21 @@ func setStaticCacheHeaders(w http.ResponseWriter, t time.Time) {
 	w.Header().Set("Cache-Control", "public, max-age=3600")
 }
 
+// setListCacheHeaders is setStaticCacheHeaders for responses built from the
+// collection list (/collections, /queryables, /api). A Cloud container starts
+// with no collections and gets them by lazy-init; until then, or when lazy-init
+// fails, the list is empty and must not be cached, or browsers keep showing
+// "No collections configured" for an hour after the service works. Returns
+// false when there is nothing to revalidate, so the caller skips the 304 check.
+func (h *Handler) setListCacheHeaders(w http.ResponseWriter, t time.Time) bool {
+	if len(h.cfg.Collections) == 0 {
+		w.Header().Set("Cache-Control", "no-store")
+		return false
+	}
+	setStaticCacheHeaders(w, t)
+	return true
+}
+
 // setItemsCacheHeaders sets Last-Modified and a shorter max-age for items endpoints.
 func setItemsCacheHeaders(w http.ResponseWriter, t time.Time) {
 	if !t.IsZero() {
@@ -444,8 +459,7 @@ func (h *Handler) Conformance(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) Collections(w http.ResponseWriter, r *http.Request) {
 	t := h.latestGeneratedAt()
-	setStaticCacheHeaders(w, t)
-	if checkNotModified(w, r, staticETag(t), t) {
+	if h.setListCacheHeaders(w, t) && checkNotModified(w, r, staticETag(t), t) {
 		return
 	}
 	base := h.cfg.ServerURL
@@ -537,8 +551,7 @@ func (h *Handler) Collection(w http.ResponseWriter, r *http.Request) {
 // across all collections, as required by OGC API Features Part 3 conf/filter §7.
 func (h *Handler) GlobalQueryables(w http.ResponseWriter, r *http.Request) {
 	t := h.latestGeneratedAt()
-	setStaticCacheHeaders(w, t)
-	if checkNotModified(w, r, staticETag(t), t) {
+	if h.setListCacheHeaders(w, t) && checkNotModified(w, r, staticETag(t), t) {
 		return
 	}
 
