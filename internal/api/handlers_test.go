@@ -202,6 +202,36 @@ func TestCollections_List(t *testing.T) {
 	}
 }
 
+// An empty list (a Cloud container before lazy-init) must not be cached, or the
+// browser keeps "No collections configured" after the collections arrive.
+func TestCollections_EmptyListIsNotCached(t *testing.T) {
+	empty := testCfg()
+	empty.Collections = nil
+	srv := newTestServer(t, empty, &mockStore{})
+	defer srv.Close()
+	for _, path := range []string{"/collections", "/collections?f=html", "/queryables", "/api"} {
+		resp, err := http.Get(srv.URL + path)
+		if err != nil {
+			t.Fatalf("GET %s: %v", path, err)
+		}
+		resp.Body.Close()
+		if cc := resp.Header.Get("Cache-Control"); cc != "no-store" {
+			t.Errorf("GET %s on an empty server: Cache-Control %q, want no-store", path, cc)
+		}
+	}
+
+	full := newTestServer(t, testCfg(), &mockStore{})
+	defer full.Close()
+	resp, err := http.Get(full.URL + "/collections")
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if cc := resp.Header.Get("Cache-Control"); cc != "public, max-age=3600" {
+		t.Errorf("GET /collections with collections: Cache-Control %q, want public, max-age=3600", cc)
+	}
+}
+
 // ---------------------------------------------------------------------------
 // /collections/{id}
 // ---------------------------------------------------------------------------

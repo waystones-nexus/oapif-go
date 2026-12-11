@@ -309,8 +309,7 @@ func (h *Handler) openAPIBytes() []byte {
 
 func (h *Handler) OpenAPI(w http.ResponseWriter, r *http.Request) {
 	t := h.latestGeneratedAt()
-	setStaticCacheHeaders(w, t)
-	if checkNotModified(w, r, staticETag(t), t) {
+	if h.setListCacheHeaders(w, t) && checkNotModified(w, r, staticETag(t), t) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/vnd.oai.openapi+json;version=3.0")
