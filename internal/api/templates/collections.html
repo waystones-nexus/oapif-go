@@ -52,7 +52,7 @@
 {{template "scripts-base" .}}
 {{if .BboxJS}}
 <script>
-var brandColor = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || brandColor;
+var brandColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-ink').trim() || brandColor;
 var mergedBbox = {{.BboxJS}};
 var colData = {{.CollectionsDataJS}};
 var baseURL = '{{.BaseURL}}';

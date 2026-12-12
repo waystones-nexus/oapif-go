@@ -326,8 +326,8 @@ func NewHandler(cfg *config.Config, dbReady chan struct{}, startTime time.Time) 
 				return ""
 			}
 			return template.CSS(fmt.Sprintf(
-				":root{--brand:%s;--brand-dark:%s;--brand-light:%s;--brand-border:%s}",
-				b.Color, b.ColorDark, b.ColorLight, b.ColorBorder,
+				":root{--brand:%s;--brand-dark:%s;--brand-ink:%s;--brand-light:%s;--brand-border:%s}",
+				b.Color, b.ColorDark, b.Color, b.ColorLight, b.ColorBorder,
 			))
 		},
 		// faviconURL returns a custom favicon URL when branding provides one, otherwise "".

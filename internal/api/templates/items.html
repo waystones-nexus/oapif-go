@@ -90,7 +90,7 @@
 
   <div id="feat-panel" class="card mb-3" style="display:none">
     <div class="card-header d-flex justify-content-between align-items-center" style="padding:0.625rem 1rem;font-size:0.875rem">
-      <a id="panel-id" href="#" style="font-weight:700;color:var(--brand)"></a>
+      <a id="panel-id" href="#" style="font-weight:700;color:var(--brand-ink)"></a>
       <button onclick="closePanel()" style="background:none;border:none;cursor:pointer;color:#94a3b8;padding:0;line-height:1;font-size:1.1rem">✕</button>
     </div>
     <div class="card-body p-0">
@@ -129,21 +129,21 @@
 #tbody tr.row-selected td { background: var(--brand-light) !important; box-shadow: inset 3px 0 0 var(--brand); }
 #tbody tr[data-idx] { cursor: pointer; }
 .sort-header { cursor: pointer; user-select: none; white-space: nowrap; }
-.sort-header:hover { color: var(--brand); }
+.sort-header:hover { color: var(--brand-ink); }
 .sort-header .sort-arrow { margin-left: 3px; font-size: 0.75em; opacity: 0.35; }
-.sort-header.sort-active { color: var(--brand); }
+.sort-header.sort-active { color: var(--brand-ink); }
 .sort-header.sort-active .sort-arrow { opacity: 1; }
 .chip-clear { color: inherit; margin-left: 4px; opacity: 0.6; text-decoration: none; }
 .chip-clear:hover { opacity: 1; }
 .chip-overflow { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; gap: 0; }
-.btn-active { background: var(--brand-light); border-color: var(--brand); color: var(--brand); }
+.btn-active { background: var(--brand-light); border-color: var(--brand); color: var(--brand-ink); }
 .col-checkbox-label { display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--brand-border);border-radius:6px;cursor:pointer;font-size:0.82rem;white-space:nowrap; }
 .col-checkbox-label:hover { background: var(--brand-light); }
 .col-checkbox-label input { accent-color: var(--brand); }
 #draw-poly-btn.drawing { background: var(--brand-border); }
 </style>
 <script>
-var brandColor = getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#4338ca';
+var brandColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-ink').trim() || '#4c33a2';
 var features = {{.FeaturesJSON}};
 if (!features) features = [];
 var colID = '{{.ColID}}';
@@ -489,7 +489,7 @@ document.getElementById('fit-btn').onclick=function(){if(featureBounds)map.fitBo
 // ── Draw Bbox ─────────────────────────────────────────────────────────────────
 var bboxDrawMode=false, bboxStart=null;
 var bboxRectEl=document.createElement('div');
-bboxRectEl.style.cssText='position:absolute;border:2px solid #4338ca;background:rgba(67,56,202,0.12);pointer-events:none;display:none;z-index:5';
+bboxRectEl.style.cssText='position:absolute;border:2px solid #4c33a2;background:rgba(76,51,162,0.12);pointer-events:none;display:none;z-index:5';
 document.getElementById('map').appendChild(bboxRectEl);
 
 document.getElementById('draw-bbox-btn').onclick=function(){
@@ -518,7 +518,7 @@ function handleBboxStart(e) {
   if (e.touches) { e.preventDefault(); }
   var coords = getCanvasCoords(e);
   bboxStart={x:coords.x,y:coords.y,ll:map.unproject([coords.x,coords.y])};
-  bboxRectEl.style.cssText='position:absolute;border:2px solid #4338ca;background:rgba(67,56,202,0.12);pointer-events:none;z-index:5';
+  bboxRectEl.style.cssText='position:absolute;border:2px solid #4c33a2;background:rgba(76,51,162,0.12);pointer-events:none;z-index:5';
   bboxRectEl.style.left=coords.x+'px'; bboxRectEl.style.top=coords.y+'px'; bboxRectEl.style.width='0'; bboxRectEl.style.height='0';
 }
 

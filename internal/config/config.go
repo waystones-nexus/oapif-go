@@ -84,14 +84,15 @@ type BrandPalette struct {
 }
 
 // DefaultBrandColor is the fallback hex color used when no branding is configured.
-const DefaultBrandColor = "#4338ca"
+const DefaultBrandColor = "#32127a"
 
-// defaultBrand is the Waystones indigo palette used when no branding is configured.
+// defaultBrand is the Waystones Persian indigo palette used when no branding is configured.
+// Keep it in step with the :root block in templates/base.html.
 var defaultBrand = BrandPalette{
-	Color:       "#4338ca",
-	ColorDark:   "#3730a3",
-	ColorLight:  "#eef2ff",
-	ColorBorder: "#c7d2fe",
+	Color:       "#32127a",
+	ColorDark:   "#270e63",
+	ColorLight:  "#f2f2ff",
+	ColorBorder: "#d1cefe",
 }
 
 type Config struct {

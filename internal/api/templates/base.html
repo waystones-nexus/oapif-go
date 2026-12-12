@@ -9,17 +9,18 @@
   {{$fav := faviconURL}}{{if $fav}}<link rel="icon" href="{{$fav}}">{{else}}<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20viewBox%3D%220%200%20200%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22stoneFace%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23eef0ff%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2228%25%22%20stop-color%3D%22%23f3f4ff%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2252%25%22%20stop-color%3D%22%23f5f6ff%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2278%25%22%20stop-color%3D%22%23f3f4ff%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23eef0ff%22%20%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22cosmicCore%22%20cx%3D%2246%25%22%20cy%3D%2244%25%22%20r%3D%2258%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%221%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%228%25%22%20stop-color%3D%22%23c7d2fe%22%20stop-opacity%3D%220.95%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2222%25%22%20stop-color%3D%22%234338ca%22%20stop-opacity%3D%220.75%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2242%25%22%20stop-color%3D%22%234338ca%22%20stop-opacity%3D%220.5%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%23eef0ff%22%20stop-opacity%3D%220.7%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f5f5ff%22%20stop-opacity%3D%221%22%20%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22nebula1%22%20cx%3D%2260%25%22%20cy%3D%2238%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234338ca%22%20stop-opacity%3D%220.3%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234338ca%22%20stop-opacity%3D%220%22%20%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22nebula2%22%20cx%3D%2235%25%22%20cy%3D%2265%25%22%20r%3D%2245%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234338ca%22%20stop-opacity%3D%220.25%22%20%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234338ca%22%20stop-opacity%3D%220%22%20%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3Cfilter%20id%3D%22bigBloom%22%20x%3D%22-100%25%22%20y%3D%22-100%25%22%20width%3D%22300%25%22%20height%3D%22300%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%228%22%20result%3D%22b1%22%20%2F%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20in%3D%22SourceGraphic%22%20stdDeviation%3D%222%22%20result%3D%22b2%22%20%2F%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b1%22%20%2F%3E%3CfeMergeNode%20in%3D%22b2%22%20%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%20%2F%3E%3C%2FfeMerge%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22glow%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%222.5%22%20result%3D%22b%22%20%2F%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%20%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%20%2F%3E%3C%2FfeMerge%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22rockGlow%22%20x%3D%22-80%25%22%20y%3D%22-80%25%22%20width%3D%22260%25%22%20height%3D%22260%25%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%224%22%20result%3D%22b%22%20%2F%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%20%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%20%2F%3E%3C%2FfeMerge%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softGlow%22%20x%3D%22-80%25%22%20y%3D%22-80%25%22%20width%3D%22260%25%22%20height%3D%22260%25%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation%3D%225%22%20result%3D%22b%22%20%2F%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%20%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%20%2F%3E%3C%2FfeMerge%3E%0A%20%20%20%20%3C%2Ffilter%3E%0A%20%20%20%20%3CclipPath%20id%3D%22hexClip%22%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%22100%2C14%20171%2C55%20171%2C137%20100%2C178%2029%2C137%2029%2C55%22%20%2F%3E%0A%20%20%20%20%3C%2FclipPath%3E%0A%20%20%20%20%3CclipPath%20id%3D%22portalClip%22%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22100%22%20cy%3D%2296%22%20rx%3D%2248%22%20ry%3D%2258%22%20%2F%3E%0A%20%20%20%20%3C%2FclipPath%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpolygon%20points%3D%22100%2C11%20174%2C53%20174%2C139%20100%2C181%2026%2C139%2026%2C53%22%20fill%3D%22%23dde0ff%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%22100%2C14%20171%2C55%20171%2C137%20100%2C178%2029%2C137%2029%2C55%22%20fill%3D%22url(%23stoneFace)%22%20%2F%3E%0A%20%20%3Cg%20clip-path%3D%22url(%23hexClip)%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2046%2C68%20Q%2040%2C82%2045%2C98%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%221.1%22%20opacity%3D%220.35%22%20%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%20154%2C68%20Q%20160%2C82%20155%2C98%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%221.1%22%20opacity%3D%220.35%22%20%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpolygon%20points%3D%22100%2C14%20171%2C55%20171%2C137%20100%2C178%2029%2C137%2029%2C55%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%221.5%22%20opacity%3D%220.45%22%20filter%3D%22url(%23glow)%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%2284%2C18%2090%2C6%2097%2C0%20103%2C0%20110%2C6%20116%2C18%20108%2C26%20100%2C24%2092%2C26%22%20fill%3D%22%23dde0ff%22%20stroke%3D%22%23c7d2fe%22%20stroke-width%3D%220.5%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%2286%2C18%2091%2C8%2097%2C2%20103%2C2%20109%2C8%20114%2C18%20107%2C25%20100%2C23%2093%2C25%22%20fill%3D%22%23eef0ff%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%2084%2C18%20L%2092%2C26%20L%20100%2C24%20L%20108%2C26%20L%20116%2C18%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%20filter%3D%22url(%23rockGlow)%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%22165%2C42%20172%2C33%20180%2C30%20187%2C36%20192%2C46%20188%2C58%20178%2C64%20170%2C60%20166%2C50%22%20fill%3D%22%23dde0ff%22%20stroke%3D%22%23c7d2fe%22%20stroke-width%3D%220.5%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%20165%2C42%20L%20166%2C50%20L%20170%2C60%20L%20178%2C64%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%20filter%3D%22url(%23rockGlow)%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%22165%2C150%20170%2C132%20178%2C128%20188%2C134%20192%2C146%20188%2C158%20180%2C164%20172%2C160%20166%2C152%22%20fill%3D%22%23dde0ff%22%20stroke%3D%22%23c7d2fe%22%20stroke-width%3D%220.5%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%20165%2C150%20L%20166%2C152%20L%20170%2C132%20L%20178%2C128%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%20filter%3D%22url(%23rockGlow)%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%2284%2C174%2092%2C166%20100%2C168%20108%2C166%20116%2C174%20110%2C186%20103%2C192%2097%2C192%2090%2C186%22%20fill%3D%22%23dde0ff%22%20stroke%3D%22%23c7d2fe%22%20stroke-width%3D%220.5%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%2084%2C174%20L%2092%2C166%20L%20100%2C168%20L%20108%2C166%20L%20116%2C174%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%20filter%3D%22url(%23rockGlow)%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%2222%2C128%2030%2C128%2034%2C132%2035%2C150%2030%2C160%2020%2C164%2012%2C158%208%2C146%2012%2C136%22%20fill%3D%22%23dde0ff%22%20stroke%3D%22%23c7d2fe%22%20stroke-width%3D%220.5%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%2022%2C128%20L%2030%2C128%20L%2034%2C132%20L%2035%2C150%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%20filter%3D%22url(%23rockGlow)%22%20%2F%3E%0A%20%20%3Cpolygon%20points%3D%2222%2C64%2012%2C58%208%2C46%2013%2C36%2021%2C30%2030%2C32%2035%2C42%2034%2C54%2028%2C62%22%20fill%3D%22%23dde0ff%22%20stroke%3D%22%23c7d2fe%22%20stroke-width%3D%220.5%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%2022%2C64%20L%2034%2C54%20L%2035%2C42%20L%2030%2C32%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%20filter%3D%22url(%23rockGlow)%22%20%2F%3E%0A%20%20%3Cellipse%20cx%3D%22100%22%20cy%3D%2296%22%20rx%3D%2250%22%20ry%3D%2260%22%20fill%3D%22%23f5f6ff%22%20%2F%3E%0A%20%20%3Cellipse%20cx%3D%22100%22%20cy%3D%2296%22%20rx%3D%2249%22%20ry%3D%2259%22%20fill%3D%22url(%23cosmicCore)%22%20%2F%3E%0A%20%20%3Cellipse%20cx%3D%22100%22%20cy%3D%2296%22%20rx%3D%2249%22%20ry%3D%2259%22%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.5%22%20opacity%3D%220.8%22%20filter%3D%22url(%23glow)%22%20%2F%3E%0A%20%20%3Cpath%20d%3D%22M%20100%2C96%20C%20106%2C88%20116%2C87%20121%2C95%20C%20127%2C104%20122%2C118%20110%2C122%20C%2097%2C127%2082%2C120%2077%2C106%20C%2071%2C91%2078%2C73%2094%2C69%20C%20113%2C65%20130%2C78%20132%2C99%20C%20135%2C123%20119%2C140%20100%2C141%20C%2077%2C143%2059%2C124%2058%2C101%22%0A%20%20%20%20fill%3D%22none%22%20stroke%3D%22%234338ca%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20filter%3D%22url(%23glow)%22%20%2F%3E%0A%3C%2Fsvg%3E%0A">{{end}}
   <link href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
-  {{$bs := brandStyle}}{{if $bs}}<style>{{$bs}}</style>{{end}}
   <style>
     :root {
-      --brand: #4338ca;
-      --brand-dark: #3730a3;
+      /* Waystones Persian indigo. --brand fills; --brand-ink for text and thin lines. */
+      --brand: #32127a;
+      --brand-dark: #270e63;
+      --brand-ink: #4c33a2;
       --radius: 0.75rem;
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-      --brand-light: #eef2ff;
-      --brand-border: #c7d2fe;
+      --brand-light: #f2f2ff;
+      --brand-border: #d1cefe;
     }
     body { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; color: #0f172a; background: #f8fafc; -webkit-font-smoothing: antialiased; }
     h1, h2, h3 { color: var(--brand); font-weight: 700; letter-spacing: -0.02em; }
@@ -48,7 +49,7 @@
       gap: 0.5rem;
     }
     .nav-link {
-      color: var(--brand) !important;
+      color: var(--brand-ink) !important;
       font-weight: 600;
       padding: 0.5rem 1rem !important;
       border-radius: 9999px;
@@ -104,7 +105,7 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--brand);
+      color: var(--brand-ink);
       opacity: 0.75;
       font-weight: 700;
       padding: 0.75rem 1rem;
@@ -130,15 +131,15 @@
       margin-bottom: 1rem;
       color: #94a3b8;
     }
-    .breadcrumb a { color: var(--brand); text-decoration: none; transition: color 0.15s; }
-    .breadcrumb a:hover { color: var(--brand); }
+    .breadcrumb a { color: var(--brand-ink); text-decoration: none; transition: color 0.15s; }
+    .breadcrumb a:hover { color: var(--brand-dark); }
 
-    a { color: var(--brand); transition: color 0.15s ease; text-decoration: none; }
+    a { color: var(--brand-ink); transition: color 0.15s ease; text-decoration: none; }
     a:hover { color: var(--brand-dark); text-decoration: underline; }
 
     .brand-chip {
       background: var(--brand-light);
-      color: var(--brand);
+      color: var(--brand-ink);
       padding: 0.25rem 0.75rem;
       border-radius: 9999px;
       font-size: 0.875rem;
@@ -146,7 +147,7 @@
     }
     .btn-json {
       background: var(--brand-light);
-      color: var(--brand);
+      color: var(--brand-ink);
       font-size: 0.8rem;
       border: 1px solid var(--brand-border);
       padding: 0.5rem 1rem;
@@ -178,6 +179,7 @@
       .btn { min-height: 44px; }
     }
   </style>
+  {{$bs := brandStyle}}{{if $bs}}<style>{{$bs}}</style>{{end}}
 </head>
 <body>
 {{end}}
@@ -190,18 +192,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 200 200">
   <defs>
     <linearGradient id="stoneFace" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#eef0ff" />
-      <stop offset="28%" stop-color="#f3f4ff" />
-      <stop offset="52%" stop-color="#f5f6ff" />
-      <stop offset="78%" stop-color="#f3f4ff" />
-      <stop offset="100%" stop-color="#eef0ff" />
+      <stop offset="0%" stop-color="#f0efff" />
+      <stop offset="28%" stop-color="#f4f4ff" />
+      <stop offset="52%" stop-color="#f6f6ff" />
+      <stop offset="78%" stop-color="#f4f4ff" />
+      <stop offset="100%" stop-color="#f0efff" />
     </linearGradient>
     <radialGradient id="cosmicCore" cx="46%" cy="44%" r="58%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-      <stop offset="8%" stop-color="#c7d2fe" stop-opacity="0.95" />
-      <stop offset="22%" stop-color="#4338ca" stop-opacity="0.75" />
-      <stop offset="42%" stop-color="#4338ca" stop-opacity="0.5" />
-      <stop offset="65%" stop-color="#eef0ff" stop-opacity="0.7" />
+      <stop offset="8%" stop-color="#d1cefe" stop-opacity="0.95" />
+      <stop offset="22%" stop-color="#32127a" stop-opacity="0.75" />
+      <stop offset="42%" stop-color="#32127a" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#f0efff" stop-opacity="0.7" />
       <stop offset="100%" stop-color="#f5f5ff" stop-opacity="1" />
     </radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -216,31 +218,31 @@
       <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" />
     </clipPath>
   </defs>
-  <polygon points="100,11 174,53 174,139 100,181 26,139 26,53" fill="#dde0ff" />
+  <polygon points="100,11 174,53 174,139 100,181 26,139 26,53" fill="#e0dffe" />
   <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" fill="url(#stoneFace)" />
   <g clip-path="url(#hexClip)" fill="none" stroke-linecap="round">
-    <path d="M 46,68 Q 40,82 45,98" stroke="#4338ca" stroke-width="1.1" opacity="0.35" />
-    <path d="M 154,68 Q 160,82 155,98" stroke="#4338ca" stroke-width="1.1" opacity="0.35" />
+    <path d="M 46,68 Q 40,82 45,98" stroke="#32127a" stroke-width="1.1" opacity="0.35" />
+    <path d="M 154,68 Q 160,82 155,98" stroke="#32127a" stroke-width="1.1" opacity="0.35" />
   </g>
-  <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" fill="none" stroke="#4338ca" stroke-width="1.5" opacity="0.45" filter="url(#glow)" />
-  <polygon points="84,18 90,6 97,0 103,0 110,6 116,18 108,26 100,24 92,26" fill="#dde0ff" stroke="#c7d2fe" stroke-width="0.5" />
-  <polygon points="86,18 91,8 97,2 103,2 109,8 114,18 107,25 100,23 93,25" fill="#eef0ff" />
-  <path d="M 84,18 L 92,26 L 100,24 L 108,26 L 116,18" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
-  <polygon points="165,42 172,33 180,30 187,36 192,46 188,58 178,64 170,60 166,50" fill="#dde0ff" stroke="#c7d2fe" stroke-width="0.5" />
-  <path d="M 165,42 L 166,50 L 170,60 L 178,64" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
-  <polygon points="165,150 170,132 178,128 188,134 192,146 188,158 180,164 172,160 166,152" fill="#dde0ff" stroke="#c7d2fe" stroke-width="0.5" />
-  <path d="M 165,150 L 166,152 L 170,132 L 178,128" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
-  <polygon points="84,174 92,166 100,168 108,166 116,174 110,186 103,192 97,192 90,186" fill="#dde0ff" stroke="#c7d2fe" stroke-width="0.5" />
-  <path d="M 84,174 L 92,166 L 100,168 L 108,166 L 116,174" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
-  <polygon points="22,128 30,128 34,132 35,150 30,160 20,164 12,158 8,146 12,136" fill="#dde0ff" stroke="#c7d2fe" stroke-width="0.5" />
-  <path d="M 22,128 L 30,128 L 34,132 L 35,150" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
-  <polygon points="22,64 12,58 8,46 13,36 21,30 30,32 35,42 34,54 28,62" fill="#dde0ff" stroke="#c7d2fe" stroke-width="0.5" />
-  <path d="M 22,64 L 34,54 L 35,42 L 30,32" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
-  <ellipse cx="100" cy="96" rx="50" ry="60" fill="#f5f6ff" />
+  <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" fill="none" stroke="#32127a" stroke-width="1.5" opacity="0.45" filter="url(#glow)" />
+  <polygon points="84,18 90,6 97,0 103,0 110,6 116,18 108,26 100,24 92,26" fill="#e0dffe" stroke="#d1cefe" stroke-width="0.5" />
+  <polygon points="86,18 91,8 97,2 103,2 109,8 114,18 107,25 100,23 93,25" fill="#f0efff" />
+  <path d="M 84,18 L 92,26 L 100,24 L 108,26 L 116,18" fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
+  <polygon points="165,42 172,33 180,30 187,36 192,46 188,58 178,64 170,60 166,50" fill="#e0dffe" stroke="#d1cefe" stroke-width="0.5" />
+  <path d="M 165,42 L 166,50 L 170,60 L 178,64" fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
+  <polygon points="165,150 170,132 178,128 188,134 192,146 188,158 180,164 172,160 166,152" fill="#e0dffe" stroke="#d1cefe" stroke-width="0.5" />
+  <path d="M 165,150 L 166,152 L 170,132 L 178,128" fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
+  <polygon points="84,174 92,166 100,168 108,166 116,174 110,186 103,192 97,192 90,186" fill="#e0dffe" stroke="#d1cefe" stroke-width="0.5" />
+  <path d="M 84,174 L 92,166 L 100,168 L 108,166 L 116,174" fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
+  <polygon points="22,128 30,128 34,132 35,150 30,160 20,164 12,158 8,146 12,136" fill="#e0dffe" stroke="#d1cefe" stroke-width="0.5" />
+  <path d="M 22,128 L 30,128 L 34,132 L 35,150" fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
+  <polygon points="22,64 12,58 8,46 13,36 21,30 30,32 35,42 34,54 28,62" fill="#e0dffe" stroke="#d1cefe" stroke-width="0.5" />
+  <path d="M 22,64 L 34,54 L 35,42 L 30,32" fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" opacity="0.9" filter="url(#rockGlow)" />
+  <ellipse cx="100" cy="96" rx="50" ry="60" fill="#f6f6ff" />
   <ellipse cx="100" cy="96" rx="49" ry="59" fill="url(#cosmicCore)" />
-  <ellipse cx="100" cy="96" rx="49" ry="59" fill="none" stroke="#4338ca" stroke-width="2.5" opacity="0.8" filter="url(#glow)" />
+  <ellipse cx="100" cy="96" rx="49" ry="59" fill="none" stroke="#32127a" stroke-width="2.5" opacity="0.8" filter="url(#glow)" />
   <path d="M 100,96 C 106,88 116,87 121,95 C 127,104 122,118 110,122 C 97,127 82,120 77,106 C 71,91 78,73 94,69 C 113,65 130,78 132,99 C 135,123 119,140 100,141 C 77,143 59,124 58,101"
-    fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)" />
+    fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)" />
 </svg>
         </span>
         {{.Title}}
@@ -269,18 +271,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 200 200">
   <defs>
     <linearGradient id="stoneFace2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#eef0ff" />
-      <stop offset="28%" stop-color="#f3f4ff" />
-      <stop offset="52%" stop-color="#f5f6ff" />
-      <stop offset="78%" stop-color="#f3f4ff" />
-      <stop offset="100%" stop-color="#eef0ff" />
+      <stop offset="0%" stop-color="#f0efff" />
+      <stop offset="28%" stop-color="#f4f4ff" />
+      <stop offset="52%" stop-color="#f6f6ff" />
+      <stop offset="78%" stop-color="#f4f4ff" />
+      <stop offset="100%" stop-color="#f0efff" />
     </linearGradient>
     <radialGradient id="cosmicCore2" cx="46%" cy="44%" r="58%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-      <stop offset="8%" stop-color="#c7d2fe" stop-opacity="0.95" />
-      <stop offset="22%" stop-color="#4338ca" stop-opacity="0.75" />
-      <stop offset="42%" stop-color="#4338ca" stop-opacity="0.5" />
-      <stop offset="65%" stop-color="#eef0ff" stop-opacity="0.7" />
+      <stop offset="8%" stop-color="#d1cefe" stop-opacity="0.95" />
+      <stop offset="22%" stop-color="#32127a" stop-opacity="0.75" />
+      <stop offset="42%" stop-color="#32127a" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#f0efff" stop-opacity="0.7" />
       <stop offset="100%" stop-color="#f5f5ff" stop-opacity="1" />
     </radialGradient>
     <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%">
@@ -295,18 +297,18 @@
       <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" />
     </clipPath>
   </defs>
-  <polygon points="100,11 174,53 174,139 100,181 26,139 26,53" fill="#dde0ff" />
+  <polygon points="100,11 174,53 174,139 100,181 26,139 26,53" fill="#e0dffe" />
   <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" fill="url(#stoneFace2)" />
   <g clip-path="url(#hexClip2)" fill="none" stroke-linecap="round">
-    <path d="M 46,68 Q 40,82 45,98" stroke="#4338ca" stroke-width="1.1" opacity="0.35" />
-    <path d="M 154,68 Q 160,82 155,98" stroke="#4338ca" stroke-width="1.1" opacity="0.35" />
+    <path d="M 46,68 Q 40,82 45,98" stroke="#32127a" stroke-width="1.1" opacity="0.35" />
+    <path d="M 154,68 Q 160,82 155,98" stroke="#32127a" stroke-width="1.1" opacity="0.35" />
   </g>
-  <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" fill="none" stroke="#4338ca" stroke-width="1.5" opacity="0.45" filter="url(#glow2)" />
-  <ellipse cx="100" cy="96" rx="50" ry="60" fill="#f5f6ff" />
+  <polygon points="100,14 171,55 171,137 100,178 29,137 29,55" fill="none" stroke="#32127a" stroke-width="1.5" opacity="0.45" filter="url(#glow2)" />
+  <ellipse cx="100" cy="96" rx="50" ry="60" fill="#f6f6ff" />
   <ellipse cx="100" cy="96" rx="49" ry="59" fill="url(#cosmicCore2)" />
-  <ellipse cx="100" cy="96" rx="49" ry="59" fill="none" stroke="#4338ca" stroke-width="2.5" opacity="0.8" filter="url(#glow2)" />
+  <ellipse cx="100" cy="96" rx="49" ry="59" fill="none" stroke="#32127a" stroke-width="2.5" opacity="0.8" filter="url(#glow2)" />
   <path d="M 100,96 C 106,88 116,87 121,95 C 127,104 122,118 110,122 C 97,127 82,120 77,106 C 71,91 78,73 94,69 C 113,65 130,78 132,99 C 135,123 119,140 100,141 C 77,143 59,124 58,101"
-    fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" filter="url(#glow2)" />
+    fill="none" stroke="#32127a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow2)" />
 </svg>
         </span>
         Aligned by Waystones
