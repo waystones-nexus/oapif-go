@@ -27,6 +27,10 @@ type mockStore struct {
 	prevID      string
 	nextID      string
 	adjacentErr error
+	// geomTypes maps a collection ID to the type DetectGeomType sets (the footer).
+	geomTypes map[string]string
+	// detectCalls counts DetectGeomType calls per collection ID.
+	detectCalls map[string]int
 	// capturedOpts records the last QueryOptions passed to QueryItems.
 	capturedOpts *db.QueryOptions
 }
@@ -44,6 +48,16 @@ func (m *mockStore) QueryItem(_ context.Context, _ *config.CollectionConfig, _, 
 
 func (m *mockStore) QueryAdjacentIDs(_ context.Context, _ *config.CollectionConfig, _, _ string) (string, string, error) {
 	return m.prevID, m.nextID, m.adjacentErr
+}
+
+func (m *mockStore) DetectGeomType(_ context.Context, col *config.CollectionConfig, _ string) {
+	if m.detectCalls == nil {
+		m.detectCalls = map[string]int{}
+	}
+	m.detectCalls[col.ID]++
+	if t, ok := m.geomTypes[col.ID]; ok {
+		col.GeometryType = t
+	}
 }
 
 // ---------------------------------------------------------------------------

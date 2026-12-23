@@ -109,6 +109,51 @@ func TestDetectColumns(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
+// DetectGeomType
+// ---------------------------------------------------------------------------
+
+// TestDetectGeomType_ReadsGeoParquetFooter writes GeoParquet files with a GEOMETRY
+// column (DuckDB adds the `geo` footer key) and checks that a stale "polygon",
+// as written by the broken sidecar step, is corrected from the footer.
+func TestDetectGeomType_ReadsGeoParquetFooter(t *testing.T) {
+	ctx := context.Background()
+	store, err := openForTest(ctx)
+	if err != nil {
+		t.Skipf("DuckDB not available: %v", err)
+	}
+	defer store.Close()
+
+	cases := []struct {
+		name, geomSQL, want string
+	}{
+		{"multipoint", "ST_Multi(ST_Point(i, i))", "point"},
+		{"multilinestring", "ST_Multi(ST_MakeLine(ST_Point(i, i), ST_Point(i + 1, i + 1)))", "line"},
+		{"multipolygon", "ST_Multi(ST_Buffer(ST_Point(i, i), 0.5))", "polygon"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			path := filepath.ToSlash(filepath.Join(t.TempDir(), tc.name+".parquet"))
+			copySQL := fmt.Sprintf(
+				`COPY (SELECT CAST(i AS INTEGER) AS fid, %s AS geometry FROM range(1, 4) t(i)) TO '%s' (FORMAT PARQUET)`,
+				tc.geomSQL, path)
+			if _, err := store.db.ExecContext(ctx, copySQL); err != nil {
+				t.Fatalf("write fixture: %v", err)
+			}
+
+			col := testCollection(path)
+			col.GeometryType = "polygon" // stale sidecar value
+			if tc.want == "polygon" {
+				col.GeometryType = "point" // so a no-op can't pass
+			}
+			store.DetectGeomType(ctx, col, "")
+			if col.GeometryType != tc.want {
+				t.Errorf("GeometryType: got %q, want %q", col.GeometryType, tc.want)
+			}
+		})
+	}
+}
+
+// ---------------------------------------------------------------------------
 // CacheExtent
 // ---------------------------------------------------------------------------
 
