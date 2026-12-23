@@ -242,6 +242,12 @@ type Handler struct {
 	openapiJSON  []byte
 	openapiNCols int // number of collections when openapiJSON was last built
 	tmpls        *template.Template
+
+	// geomMu guards geomChecked and writes to Collections[i].GeometryType made by
+	// ensureGeomTypes. geomChecked holds the IDs of collections whose geometry type
+	// has been read from the GeoParquet footer.
+	geomMu      sync.Mutex
+	geomChecked map[string]bool
 }
 
 // SetDB sets the DuckDB store, fixes up geometry types from GeoParquet metadata for
@@ -250,9 +256,12 @@ type Handler struct {
 // Must be called exactly once, after DuckDB init and warmup are complete.
 func (h *Handler) SetDB(store *db.Store) {
 	ctx := context.Background()
+	h.geomMu.Lock()
 	for i := range h.cfg.Collections {
 		store.DetectGeomType(ctx, &h.cfg.Collections[i], h.cfg.S3Bucket)
+		h.markGeomChecked(h.cfg.Collections[i].ID)
 	}
+	h.geomMu.Unlock()
 	h.store = store // happens-before close(h.dbReady) per Go memory model
 	close(h.dbReady)
 }
@@ -262,6 +271,50 @@ func (h *Handler) SetDB(store *db.Store) {
 // Intended for use in tests only.
 func (h *Handler) SetQuerier(q db.Querier) {
 	h.store = q
+}
+
+func (h *Handler) markGeomChecked(id string) {
+	if h.geomChecked == nil {
+		h.geomChecked = make(map[string]bool)
+	}
+	h.geomChecked[id] = true
+}
+
+// ensureGeomTypes corrects the geometry type of every collection that hasn't been
+// checked yet. When the server is configured by lazy-init (the Cloud setup), the
+// collections arrive with the first request, after SetDB has run over an empty
+// list, and their sidecars may carry a stale "polygon". Each collection is checked
+// once, as soon as DuckDB is ready. If DuckDB isn't ready in time the request is
+// served with what the sidecar says, and the next request tries again.
+func (h *Handler) ensureGeomTypes(ctx context.Context) {
+	if !h.hasUncheckedGeomTypes() {
+		return
+	}
+	// The lock must not be held while waiting: SetDB takes it before it closes dbReady.
+	if err := h.waitForDB(ctx); err != nil {
+		return
+	}
+	h.geomMu.Lock()
+	defer h.geomMu.Unlock()
+	for i := range h.cfg.Collections {
+		c := &h.cfg.Collections[i]
+		if h.geomChecked[c.ID] {
+			continue
+		}
+		h.store.DetectGeomType(ctx, c, h.cfg.S3Bucket)
+		h.markGeomChecked(c.ID)
+	}
+}
+
+func (h *Handler) hasUncheckedGeomTypes() bool {
+	h.geomMu.Lock()
+	defer h.geomMu.Unlock()
+	for i := range h.cfg.Collections {
+		if !h.geomChecked[h.cfg.Collections[i].ID] {
+			return true
+		}
+	}
+	return false
 }
 
 // waitForDB blocks until DuckDB is ready or the context/timeout expires.
@@ -458,6 +511,7 @@ func (h *Handler) Conformance(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) Collections(w http.ResponseWriter, r *http.Request) {
+	h.ensureGeomTypes(r.Context())
 	t := h.latestGeneratedAt()
 	if h.setListCacheHeaders(w, t) && checkNotModified(w, r, staticETag(t), t) {
 		return
@@ -524,6 +578,7 @@ func (h *Handler) Collections(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) Collection(w http.ResponseWriter, r *http.Request) {
+	h.ensureGeomTypes(r.Context())
 	col := h.cfg.CollectionByID(r.PathValue("collectionId"))
 	if col == nil {
 		NotFound(w, fmt.Sprintf("Collection '%s' does not exist", r.PathValue("collectionId")))
